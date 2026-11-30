@@ -112,10 +112,10 @@ All triggers below are **polling-based** — appse ai periodically checks Amazon
 
 **Orders**
 
-| Action                | Description                                                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Get Order by ID**   | Retrieves a single order by its **Order ID**. Also requires **Included Data**, a comma-separated list of additional datasets to include in the response.                                                                                       |
-| **Get Order Metrics** | Retrieves aggregated sales metrics (units, orders, average price, total sales) for a marketplace over a date range and granularity. |
+| Action                | Description                                                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Get Order by ID**   | Retrieves a single order by its **Order ID**. Also requires **Included Data**, a comma-separated list of additional datasets to include in the response. |
+| **Get Order Metrics** | Retrieves aggregated sales metrics (units, orders, average price, total sales) for a marketplace over a date range and granularity.                      |
 
 **Feeds**
 
@@ -165,10 +165,11 @@ All triggers below are **polling-based** — appse ai periodically checks Amazon
 
 **Financial Events**
 
-| Action                               | Description                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Get Financial Events**             | Retrieves financial events for a date range, for automated financial reporting and reconciliation. Requires **Posted After**, **Posted Before**, and a **Limit**.                                                                                                                                                                           |
-| **Get financial events of an order** | Retrieves all financial events posted for a specific order. This includes shipment events (charges, fees, taxes, and promotions), refund events (returns and customer refunds), and other adjustments, chargebacks, and service fees where Amazon has posted them against the order. Requires an **Order ID** and **Max results per page**. |
+| Action                               | Description                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Get Financial Events**             | Retrieves financial events for a date range, for automated financial reporting and reconciliation. Requires **Posted After**, **Posted Before**, and a **Limit**.                                                                                                                                                                                                                                                    |
+| **Get financial events of an order** | Retrieves all financial events posted for a specific order. This includes shipment events (charges, fees, taxes, and promotions), refund events (returns and customer refunds), and other adjustments, chargebacks, and service fees where Amazon has posted them against the order. Requires an **Order ID** and **Max results per page**. For a breakdown of each transaction, use **Get financial transactions**. |
+| **Get financial transactions**       | Retrieves the financial transactions for an order, financial event group, or settlement, with each transaction broken down into item charges, shipping, taxes, promotions, fees, commissions, refunds, and other adjustments. Requires **Search by** (Order ID, Financial event group ID, or Settlement ID) and the matching identifier. Marketplace and transaction status are optional filters.                    |
 
 ---
 

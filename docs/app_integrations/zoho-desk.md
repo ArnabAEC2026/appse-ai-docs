@@ -1,6 +1,7 @@
 ---
 title: "Zoho Desk"
-slug : /app-integrations/zoho-desk/
+slug: /app-integrations/zoho-desk/
+description: Step-by-step guide to set up Zoho Desk credentials and automate ticket, contact, account and contract workflows in appse ai.
 ---
 Zoho Desk is a cloud-based customer service software that helps businesses manage customer support tickets, automate workflows, and deliver exceptional customer experiences. It enables companies to streamline their customer support operations on a unified platform.
 
@@ -101,8 +102,8 @@ Click on 'Ok' to use the same credentials for all data centers:
 
 ## Final Authorization
 
-### Step 11: Save and Authorize
-Go to appse ai's [credential page](https://workflow.appse.ai/credentials) and select Zoho Desk's credential. Click on 'Save & Authorise' to continue:
+### Step 11: Save & Authorize
+Go to appse ai's [credential page](https://workflow.appse.ai/credentials) and select Zoho Desk's credential. Click **Save & Authorize** to continue:
 
 <img src="\img\credentials\zoho-desk\save_authorise.png" alt="save & authorize" width="700"/>
 
@@ -121,12 +122,12 @@ If you followed all the steps correctly, your Zoho Desk credential should be suc
 
 Every application has a pre-defined set of triggers and actions that let you perform application-specific activities within the platform. Here is the full list for Zoho Desk.
 
-### Triggers
+**Triggers**
 
 - [On New Ticket Created](#on-new-ticket-created)
 - [On Ticket Updated](#on-ticket-updated)
 
-### Actions
+**Actions**
 
 > Tickets
 
@@ -136,16 +137,16 @@ Every application has a pre-defined set of triggers and actions that let you per
 
 > Contacts, Accounts and Contracts
 
-- [Update a Contact](#update-a-contact)
-- [Update an Account](#update-an-account)
-- [Update a Contract](#update-a-contract)
+- [Update a contact](#update-a-contact)
+- [Update an account](#update-an-account)
+- [Update a contract](#update-a-contract)
 
 > Agents and Departments
 
 - [Search Agent](#search-agent)
 - [Search Department](#search-department)
 
-> Generic (Preview)
+> Generic
 
 - [Get Record by ID](#get-record-by-id)
 - [Search Records](#search-records)
@@ -220,7 +221,7 @@ Updates an existing ticket. Leave any field empty to keep its current value.
 | Update Status | No | `Open`, `Closed`, `Escalated` or `On Hold`. Custom statuses from your Zoho Desk setup are also supported. |
 | Custom Fields | No | Key-value pairs of custom field API names and values. |
 
-### Update a Contact
+### Update a contact
 
 Updates an existing contact. Only the fields you fill in are changed.
 
@@ -238,7 +239,7 @@ Updates an existing contact. Only the fields you fill in are changed.
 | Street / City / State / Country / Zip code | No | Contact's address. |
 | Custom fields | No | Key-value pairs of custom field names and values (e.g., `cf_customer_tier`). |
 
-### Update an Account
+### Update an account
 
 Updates an existing account. Only the fields you fill in are changed.
 
@@ -256,7 +257,7 @@ Updates an existing account. Only the fields you fill in are changed.
 | Street / City / State / Country / Zip code | No | Account's address. |
 | Custom fields | No | Key-value pairs of custom field names and values (e.g., `cf_region`). |
 
-### Update a Contract
+### Update a contract
 
 Updates an existing contract. Only the fields you fill in are changed.
 
@@ -293,10 +294,6 @@ Finds departments by name.
 
 ### Get Record by ID
 
-:::info
-This action is in **Preview**.
-:::
-
 Retrieves a single record from any supported Zoho Desk module.
 
 | Field | Required | Description |
@@ -306,20 +303,16 @@ Retrieves a single record from any supported Zoho Desk module.
 
 ### Search Records
 
-:::info
-This action is in **Preview**.
-:::
-
 Retrieves records from any supported module using a filter query.
 
 | Field | Required | Description |
 | --- | --- | --- |
 | Module | Yes | `Tickets`, `Contacts`, `Accounts`, `Tasks`, `Calls` or `Events`. |
-| Filter Query | Yes | Filter string. Single: `email=support@zohosupport.com`. Multiple, joined with `&`: `email=support@zohosupport.com&lastName=Lawrence`. |
+| Filter Query | Yes | Filter string. Single: `email=rohit.dalmia@yopmail.com`. Multiple, joined with `&`: `email=rohit.dalmia@yopmail.com&lastName=Dalmia`. |
 | Limit | Yes | Maximum records to return. Default: `10`, maximum: `100`. |
 
 ---
 
-## Need Help?
+## Support
 
 If you're unsure about any field or face connection issues, reach out to our support team at [support@appse.ai](mailto:support@appse.ai)

@@ -2972,10 +2972,10 @@ Click on **Continue** button
 
 ##### Configuration Fields
 
-| Field              | Description                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Company ID         | Enter the unique identifier of the company. (e.g., "gid://shopify/Company/3348889772")                                       |
-| Company contact ID | Enter the unique identifier of the company contact to set as main contact. (e.g., "gid://shopify/CompanyContact/1304559788") |
+| Field              | Description                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Company ID         | Enter the unique identifier of the company. (e.g., "gid://shopify/Company/12502008055")                                       |
+| Company contact ID | Enter the unique identifier of the company contact to set as main contact. (e.g., "gid://shopify/CompanyContact/10686726391") |
 
 :::note
 The contact must already belong to the company. Use **Create Company Contact** first if the contact does not exist.
@@ -3033,13 +3033,15 @@ Click on **Continue** button
 
 ##### Configuration Fields
 
-| Field                | Description                                                                                           |
-| -------------------- | ----------------------------------------------------------------------------------------------------- |
-| Company contact ID   | Enter the unique identifier of the company contact. (e.g., "gid://shopify/CompanyContact/1304559788") |
-| Company contact role | Select the role to assign to the contact. (e.g., "Location admin")                                    |
-| Company location     | Select the company location the role applies to. (e.g., "AKC Street, DB Block")                       |
+| Field                | Description                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| Company contact ID   | Enter the unique identifier of the company contact. (e.g., "gid://shopify/CompanyContact/10686726391") |
+| Company contact role | Select the role to assign to the contact. (e.g., "Location admin")                                     |
+| Company location     | Select the company location the role applies to. (e.g., "AKC Street, DB Block")                        |
 
 :::note
+The **Company contact role** and **Company location** lists load only after you enter the **Company contact ID**. If you change the contact, select the role and location again.
+
 The role applies only to the selected company location. To give the contact the same role at other locations, run the action once for each location.
 :::
 
@@ -3052,6 +3054,10 @@ Click on **Continue**, then click **Run** node.
 <img src="/img/credentials/shopify/AC-ASGNROLECMPNYCNTCT.jpg" alt="Shopify Assign role to company contact action example configuration" width="700"  />
 
 In this example, **Company contact ID** is mapped from the output of a previous Shopify node, **Company contact role** is set to **Location admin**, and **Company location** is set to **AKC Street, DB Block**.
+
+:::note
+**Company contact role** and **Company location** belong to the contact's company. If you map **Company contact ID** for contacts from different companies, map the role ID and location ID as well instead of selecting them.
+:::
 
 ---
 

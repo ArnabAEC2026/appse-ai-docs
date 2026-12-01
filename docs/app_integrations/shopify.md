@@ -2323,6 +2323,8 @@ Click on **Continue**, then **Run** the node.
   - [Create Company](#create-company)
   - [Create Company Location](#create-company-location)
   - [Create Company Contact](#create-company-contact)
+  - [Assign main contact to company](#assign-main-contact-to-company)
+  - [Assign role to company contact](#assign-role-to-company-contact)
   - [Get Company Contact by ID](#get-company-contact-by-id)
   - [Get Company by Company ID](#get-company-by-company-id)
   - [Get Locations by Company ID](#get-locations-by-company-id)
@@ -2952,6 +2954,146 @@ Click on **Continue**, then click **Run** node.
       }
     },
     "userErrors": []
+  }
+]
+```
+
+#### Assign main contact to company
+
+Assign main contact to company action sets an existing company contact as the main contact of a company. It helps you keep the primary point of contact for each company up to date.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-ASGNMAINCNTCTCMPNY.jpg" alt="Shopify Assign main contact to company action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field              | Description                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Company ID         | Enter the unique identifier of the company. (e.g., "gid://shopify/Company/12502008055")                                       |
+| Company contact ID | Enter the unique identifier of the company contact to set as main contact. (e.g., "gid://shopify/CompanyContact/10686726391") |
+
+:::note
+The contact must already belong to the company. Use **Create Company Contact** first if the contact does not exist.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-ASGNMAINCNTCTCMPNY.jpg" alt="Shopify Assign main contact to company action example configuration" width="700"  />
+
+In this example, **Company ID** and **Company contact ID** are mapped from the output of a previous Shopify node, so the main contact is assigned dynamically for each company.
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "company": {
+      "id": "gid://shopify/Company/12502008055",
+      "name": "Test Company 1",
+      "mainContact": {
+        "id": "gid://shopify/CompanyContact/10686726391",
+        "title": null,
+        "isMainContact": true,
+        "customer": {
+          "id": "gid://shopify/Customer/9874997838071",
+          "displayName": "ABC Company",
+          "email": "companabc233@yopmail.com"
+        }
+      }
+    },
+    "userErrors": []
+  }
+]
+```
+
+---
+
+#### Assign role to company contact
+
+Assign role to company contact action assigns a role to a company contact for a specific company location. It helps control what each contact can do at that location.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-ASGNROLECMPNYCNTCT.jpg" alt="Shopify Assign role to company contact action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field                | Description                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| Company contact ID   | Enter the unique identifier of the company contact. (e.g., "gid://shopify/CompanyContact/10686726391") |
+| Company contact role | Select the role to assign to the contact. (e.g., "Location admin")                                     |
+| Company location     | Select the company location the role applies to. (e.g., "AKC Street, DB Block")                        |
+
+:::note
+The **Company contact role** and **Company location** lists load only after you enter the **Company contact ID**. If you change the contact, select the role and location again.
+
+The role applies only to the selected company location. To give the contact the same role at other locations, run the action once for each location.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-ASGNROLECMPNYCNTCT.jpg" alt="Shopify Assign role to company contact action example configuration" width="700"  />
+
+In this example, **Company contact ID** is mapped from the output of a previous Shopify node, **Company contact role** is set to **Location admin**, and **Company location** is set to **AKC Street, DB Block**.
+
+:::note
+**Company contact role** and **Company location** belong to the contact's company. If you map **Company contact ID** for contacts from different companies, map the role ID and location ID as well instead of selecting them.
+:::
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "userErrors": [],
+    "companyContactRoleAssignment": {
+      "id": "gid://shopify/CompanyContactRoleAssignment/11999150327",
+      "role": {
+        "id": "gid://shopify/CompanyContactRole/24946606327",
+        "name": "Location admin",
+        "note": "System-defined Location admin role"
+      },
+      "company": {
+        "id": "gid://shopify/Company/12502008055",
+        "name": "Test Company 1"
+      },
+      "createdAt": "2026-11-26T11:31:07Z",
+      "updatedAt": "2026-11-26T11:31:07Z",
+      "companyContact": {
+        "id": "gid://shopify/CompanyContact/10686726391",
+        "title": null,
+        "customer": {
+          "id": "gid://shopify/Customer/9874997838071",
+          "email": "companabc233@yopmail.com",
+          "displayName": "ABC Company"
+        }
+      },
+      "companyLocation": {
+        "id": "gid://shopify/CompanyLocation/15531868407",
+        "name": "AKC Street, DB Block"
+      }
+    }
   }
 ]
 ```

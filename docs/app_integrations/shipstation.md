@@ -27,8 +27,13 @@ To connect ShipStation, you need to provide an **API Key** generated from your S
 
     - Look for the **API Keys** section.
     - In **Select API Version**, choose **V2 API**.
-    - Your **Production Key** is shown below. This is the key you need for this connection.
-    - V1 API keys (API Key and API Secret) will not work with this connection.
+    - Your **Production Key** appears automatically. There is no key to generate. This is the key you need for this connection.
+
+    :::note
+
+    V1 API keys (API Key and API Secret) will not work with this connection.
+
+    :::
 
     <img src="/img/credentials/shipstation/shipstation-api-settings.png" alt="ShipStation API Settings" width="700" style={{border: '1px solid #d0d7de'}}/>
 

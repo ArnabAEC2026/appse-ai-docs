@@ -1,6 +1,7 @@
 ---
 title: "ShipStation"
 slug: /app-integrations/shipstation/
+description: Connect ShipStation to appse ai with a V2 API key to automate shipments, fulfillments and inventory.
 ---
 
 ShipStation is a multi-carrier, multi-channel shipping solution designed to expedite the shipping process for online retailers. With appse ai, you can connect your ShipStation account to automate order fulfillment, shipment tracking, and inventory management.
@@ -11,10 +12,10 @@ To connect ShipStation, you need to provide an **API Key** generated from your S
 
 ### Required Fields
 
-| Field           | Description                                      |
-| --------------- | ------------------------------------------------ |
-| Connection name | A name to help you identify this connection.     |
-| API Key         | The API key (Production Key) generated from ShipStation Settings. |
+| Field           | Description                                          |
+| --------------- | ---------------------------------------------------- |
+| Connection name | A name to help you identify this connection.         |
+| API Key         | The V2 API Production Key from ShipStation Settings. |
 
 ### Step-by-Step Guide
 
@@ -27,6 +28,7 @@ To connect ShipStation, you need to provide an **API Key** generated from your S
     - Look for the **API Keys** section.
     - In **Select API Version**, choose **V2 API**.
     - Your **Production Key** is shown below. This is the key you need for this connection.
+    - V1 API keys (API Key and API Secret) will not work with this connection.
 
     <img src="/img/credentials/shipstation/shipstation-api-settings.png" alt="ShipStation API Settings" width="700" style={{border: '1px solid #d0d7de'}}/>
 
@@ -72,6 +74,6 @@ Every application has a pre-defined set of triggers and actions that allow users
 
 ---
 
-## Need Help?
+## Support
 
-Need help? Contact the support team at [support@appse.ai](mailto:support@appse.ai)
+Contact the support team at [support@appse.ai](mailto:support@appse.ai).
